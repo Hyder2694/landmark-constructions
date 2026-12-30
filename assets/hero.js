@@ -130,11 +130,8 @@
 
   const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(time); };
   const fixed = cv.dataset.frame, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const btn = document.querySelector('.pause');
   let time = fixed ? +fixed : still ? 23.5 : 6, playing = !fixed && !still, seen = true, last = 0;
-  const label = () => { btn.textContent = playing ? 'Pause animation' : 'Play animation'; };
   function tick(n) { if (!playing || !seen) { last = 0; return; } if (!last) last = n; const d = n - last; if (d > 30) { time = (time + Math.min(d, 100) / 1000 * 1.35) % LOOP; last = n; draw(time); } requestAnimationFrame(tick); }
-  btn.addEventListener('click', () => { playing = !playing; label(); last = 0; if (playing) requestAnimationFrame(tick); });
   new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was && playing) requestAnimationFrame(tick); }).observe(cv);
-  new ResizeObserver(size).observe(cv); label(); size(); if (playing) requestAnimationFrame(tick);
+  new ResizeObserver(size).observe(cv); size(); if (playing) requestAnimationFrame(tick);
 })();

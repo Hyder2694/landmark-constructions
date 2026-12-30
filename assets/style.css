@@ -41,8 +41,6 @@ footer .word small{color:var(--gold)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero.anim{min-height:min(86vh,820px);align-items:center}
 .hero.anim::after{background:linear-gradient(to right,#04142af0 0,#04142ac7 34%,#04142a00 60%);pointer-events:none}
-.pause{position:absolute;right:1.25rem;bottom:1rem;z-index:2;font:500 .88rem Archivo,sans-serif;color:var(--white);background:#04142ab3;border:1px solid #ffffff73;border-radius:3px;padding:.45rem .8rem;cursor:pointer}
-.pause:hover{background:#04142a}
 @media(max-width:759px){.hero.anim{min-height:880px;align-items:flex-end}.hero.anim::after{background:linear-gradient(to top,#04142a 48%,#04142a00 56%)}.hero.anim .wrap{padding-bottom:4.5rem}}
 
 .block{padding-block:clamp(4rem,8vw,7rem)}
