@@ -59,7 +59,7 @@ const categories = [
   },
   {
     file: 'buildings.html', nav: 'Buildings', title: 'Commercial buildings and hostels',
-    img: 'site5', short: 'Shops, office blocks and hostels, up to 10 floors.',
+    img: 'apt1', short: 'Shops, office blocks and hostels, up to 10 floors.',
     lead: 'We build multi-storey commercial buildings up to 10 floors, including office blocks, shops and hostels.',
     scopeTitle: 'What we take on',
     scope: [
@@ -68,7 +68,7 @@ const categories = [
       ['Hostels', 'Rooms, shared bathrooms, dining and common areas, planned around how many people will live there.'],
       ['Mixed-use buildings', 'Shops below with offices or flats above, with separate access for each.'],
     ],
-    gallery: [['hostel2', 'Shared room with fitted lighting'], ['work1', 'Open office floor'], ['apt1', 'High-rise building'], ['hostel4', 'Hostel room with study desk']],
+    gallery: [['hostel2', 'Shared room with fitted lighting'], ['work1', 'Open office floor'], ['workers3', 'Steel fixing for columns'], ['hostel4', 'Hostel room with study desk']],
   },
   {
     file: 'mosques.html', nav: 'Mosques', title: 'Mosques',

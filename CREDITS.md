@@ -4,7 +4,6 @@ Stock photos from Unsplash (https://unsplash.com/license). They illustrate types
 
 - site0: Saumya jain, https://unsplash.com/photos/a-building-is-under-construction-with-scaffolding-2wqCQc9WpIw
 - site2: Abhishek Kirloskar, https://unsplash.com/photos/silhouette-of-people-standing-on-building-during-sunset-ncqwTBV5qCA
-- site5: Parth Savani, https://unsplash.com/photos/a-large-building-under-construction-with-cars-parked-in-front-of-it-7nR3jEsfR8k
 - apt0: Dylan Mullins, https://unsplash.com/photos/white-high-rise-building-during-daytime-0_e-H1eGf_A
 - apt1: Jacob Vathikulam, https://unsplash.com/photos/a-tall-building-with-many-windows-RUOLhYJF75w
 - apt3: Parth Savani, https://unsplash.com/photos/a-view-of-a-city-from-a-tall-building-Db4VBBjI5_A
