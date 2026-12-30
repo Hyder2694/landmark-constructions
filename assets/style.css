@@ -118,6 +118,12 @@ footer nav a{text-decoration:none}
 footer nav a:hover{text-decoration:underline}
 .fine{grid-column:1/-1;max-width:none;font-size:.9rem;color:#a7b4c5;border-top:1px solid #ffffff26;padding-top:1.5rem}
 
+.journey li{display:grid;grid-template-columns:11rem 1fr minmax(0,1.05fr);gap:1.5rem clamp(1.5rem,4vw,4rem);align-items:start;border-top:1px solid var(--line);padding-block:clamp(2rem,4vw,3.5rem)}
+.journey .when{font:400 1.6rem/1.2 Marcellus,Georgia,serif;color:#8d6427}
+.journey h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.journey h2+p{color:var(--soft);margin-top:.9rem}
+.journey img{width:100%;aspect-ratio:3/2}
+.record.deliver .wrap{padding-bottom:clamp(3.5rem,6vw,5rem);align-items:start}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}
 .ghost{background:none;color:var(--white);box-shadow:inset 0 0 0 1.5px var(--white)}
 .ghost:hover{background:#ffffff26}
@@ -158,7 +164,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
 #result pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:1rem 0 1.5rem}
 #result p{color:var(--soft)}
 
-@media(max-width:1180px){
+@media(max-width:1260px){
 .menu{display:block}
 .top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--white);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.5rem;font-size:1.1rem}
 .top nav.open{display:flex}
@@ -166,7 +172,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
 .top nav .btn{margin-top:1.2rem;text-align:center}
 }
 @media(max-width:800px){
-.intro,.split,.scope,.ventures,.planner .wrap,.record .wrap,footer .wrap{grid-template-columns:1fr}
+.journey li,.intro,.split,.scope,.ventures,.planner .wrap,.record .wrap,footer .wrap{grid-template-columns:1fr}
 .record .wrap{gap:2rem}
 .record .wrap>div{order:-1;padding-bottom:0}
 .tower{max-width:240px}

@@ -27,9 +27,10 @@ const categories = [
       ['Hostels', 'Rooms, shared bathrooms, dining and common areas, planned around how many people will live there.'],
       ['Apartments', 'Residential blocks with parking, lifts, water storage and power backup worked into the structure.'],
       ['Commercial blocks', 'Shops and office floors, built as a finished building or as a shell ready for tenants.'],
+      ['Mosques', 'Prayer halls, domes, minarets and washing areas for communities in and around the city.'],
       ['Added floors', 'Extra storeys on an existing building, once a structural check shows it can carry them.'],
     ],
-    gallery: [['apt3', 'Residential blocks'], ['hostel2', 'Shared room with fitted lighting'], ['site5', 'Multi-storey frame'], ['hostel4', 'Hostel room with study desk'], ['apt1', 'High-rise residential'], ['hostel1', 'Bunk room']],
+    gallery: [['apt3', 'Residential blocks'], ['hostel2', 'Shared room with fitted lighting'], ['site5', 'Multi-storey frame'], ['hostel4', 'Hostel room with study desk'], ['block0', 'Apartment block with balconies'], ['hostel1', 'Bunk room'], ['block1', 'Mid-rise apartments'], ['apt1', 'High-rise residential']],
   },
   {
     file: 'farmhouses.html', nav: 'Farmhouses', title: 'Farmhouses',
@@ -42,7 +43,7 @@ const categories = [
       ['Boundary and access', 'Compound wall, gate, driveway and parking.'],
       ['Grounds', 'Lawns, planting beds, paved seating and outdoor lighting.'],
     ],
-    gallery: [['farm1', 'Tiled roof and lawn'], ['living1', 'Living room opening to the garden'], ['farm2', 'Shaded garden front'], ['living3', 'Family lounge']],
+    gallery: [['villa0', 'Two-storey home at dusk'], ['villa2', 'Lawn, pergola and terrace'], ['villa1', 'Upper floor above the garden'], ['farm1', 'Tiled roof and lawn'], ['living1', 'Living room opening to the garden'], ['living3', 'Family lounge'], ['kitchen1', 'Kitchen and dining']],
   },
   {
     file: 'interiors.html', nav: 'Interiors', title: 'Offices and interior renovation',
@@ -55,11 +56,11 @@ const categories = [
       ['Home renovation', 'Living rooms, bedrooms, kitchens and bathrooms, one room at a time or the whole house.'],
       ['Building services', 'Rewiring, replumbing, air conditioning points, false ceilings and waterproofing.'],
     ],
-    gallery: [['office1', 'Reception in stone and timber'], ['living0', 'Living room renovation'], ['office0', 'Open meeting space'], ['living2', 'Light, neutral lounge'], ['office3', 'Double-height lobby'], ['living4', 'Reading corner']],
+    gallery: [['work0', 'Meeting room behind glass'], ['kitchen0', 'Modular kitchen'], ['work2', 'Private office'], ['bath0', 'Bathroom in stone and wood tones'], ['work1', 'Open workspace'], ['office1', 'Reception in stone and timber'], ['living0', 'Living room renovation'], ['living2', 'Light, neutral lounge'], ['office3', 'Double-height lobby']],
   },
   {
     file: 'plotting.html', nav: 'Plotting', title: 'Plotting and land development',
-    img: 'workers0', short: 'Turning open land into plots that are ready to build on.',
+    img: 'plots0', short: 'Turning open land into plots that are ready to build on.',
     lead: 'Before a plot can be sold or built on, the ground needs work. We take open land through levelling, roads, drainage and marked boundaries.',
     scopeTitle: 'What the work includes',
     scope: [
@@ -68,11 +69,15 @@ const categories = [
       ['Roads and drainage', 'Internal roads, kerbs, storm-water drains and culverts.'],
       ['Utilities', 'Water lines, sewer lines, electrical poles and street lighting.'],
     ],
-    gallery: [['workers2', 'Groundwork and services'], ['workers4', 'Foundation and slab work'], ['workers5', 'First structure on site'], ['hyd2', 'Hyderabad’s western corridor']],
+    gallery: [['plots1', 'Internal roads around new plots'], ['plots2', 'Open land beside a main road'], ['workers2', 'Groundwork and services'], ['workers0', 'Foundation work']],
   },
 ];
 
 const alt = {
+  block0: 'White apartment block with recessed balconies', block1: 'Brick mid-rise apartments with balconies', work0: 'Meeting room with a long table and glass walls',
+  work1: 'Open-plan office with rows of desks', work2: 'Private office with wood panelling', kitchen0: 'Kitchen with an island and lit cabinets', kitchen1: 'Dark kitchen with a dining table',
+  bath0: 'Bathroom with a lit mirror and stone wall', villa0: 'Two-storey house lit up at dusk', villa1: 'Modern house among palm trees', villa2: 'White two-storey house with a lawn',
+  plots0: 'Aerial view of a plotted layout with new roads', plots1: 'New roads and marked plots from above', plots2: 'Aerial view of open land along a road', plans0: 'Hand resting on building plans',
   site0: 'Mid-rise concrete building under construction with scaffolding', site2: 'Workers on a building frame at sunset',
   site5: 'Multi-storey concrete frame under construction', apt0: 'White multi-storey residential building',
   apt1: 'Tall residential tower', apt3: 'Residential blocks seen from above', hostel1: 'Room with timber bunk beds',
@@ -92,7 +97,7 @@ const art = c => `<path d="M9 45A27 27 0 0 1 47 11" fill="none" stroke="#c4964a"
 const mark = `<svg viewBox="0 0 64 64" aria-hidden="true">${art('currentColor')}</svg>`;
 const lockup = `${mark}<span class="word">Landmark<small>Constructions</small></span>`;
 fs.writeFileSync('assets/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 76 76"><rect x="-6" y="-4" width="76" height="76" rx="10" fill="#06213f"/>${art('#fff')}</svg>\n`);
-const nav = [['projects.html', 'Projects'], ...categories.map(c => [c.file, c.nav]), ['ventures.html', 'Our ventures'], ['about.html', 'About']];
+const nav = [['projects.html', 'Projects'], ...categories.map(c => [c.file, c.nav]), ['journey.html', 'Our journey'], ['ventures.html', 'Our ventures'], ['about.html', 'About']];
 
 const page = (file, title, desc, body) => {
   const path = file === 'index.html' ? '/' : '/' + file;
@@ -170,9 +175,24 @@ for (const c of categories) page(c.file, `${c.title} | Landmark Constructions`, 
 page('about.html', 'About | Landmark Constructions', 'Landmark Constructions has been building in Hyderabad for more than 35 years, from its office in Banjara Hills.', `
 <section class="wrap head"><h1>More than 35 years on Hyderabad’s building sites</h1><p>Landmark Constructions is based in Banjara Hills. We have completed more than 100 projects, from interior renovations to buildings of 10 floors.</p></section>
 <div class="banner">${pic('workers3', '100vw', true)}</div>
-<section class="wrap block scope"><h2>Who leads the company</h2><div class="leader"><p class="who">${site.ceo}</p><p>Founder and CEO</p><p>${site.ceo} started the business more than 35 years ago. Under the same leadership it has completed over 100 projects in Hyderabad and grown into <a href="ventures.html">two staffing companies</a>.</p></div></section>
+<section class="wrap block scope"><h2>Who leads the company</h2><div class="leader"><p class="who">${site.ceo}</p><p>Founder and CEO</p><p>${site.ceo} started the business more than 35 years ago. Under the same leadership it has completed over 100 projects in Hyderabad and grown into <a href="ventures.html">two staffing companies</a>.</p><p><a href="journey.html">Read the full journey</a></p></div></section>
 <section class="wrap block scope flush"><h2>How a project runs</h2>${steps}</section>
 <section class="wrap block split flush"><div><h2>One company for the whole job</h2><p>Land development, structure and interiors usually mean three contractors. We do all three, so there is one team to call.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('site2', '(max-width:800px) 100vw, 50vw')}</section>${cta}`);
+
+const journey = [
+  ['1989', 'A degree in civil engineering', `${site.ceo} graduates as a civil engineer.`, 'plans0'],
+  ['The first sites', 'Learning on multi-storey projects', 'The first work is assisting on multi-storey buildings: seeing how a structure is planned, poured and finished, one floor at a time.', 'workers4'],
+  ['1990', 'Starting the business', `${site.ceo} starts a construction business in Hyderabad. It is the beginning of Landmark Constructions.`, 'site0'],
+  ['Across the city', 'Building mosques', 'The company builds many mosques in and around Hyderabad. They bring wide prayer halls, domes and minarets, and a whole community that will use the finished building.', ''],
+  ['Going west', 'Hostels and taller buildings', 'As offices fill HITEC City and Gachibowli, people need somewhere to live nearby. Hostels become a large part of the work, alongside buildings of up to 10 floors.', 'block0'],
+  ['Beyond the structure', 'Farmhouses, interiors and plotting', 'Clients want one team from the land to the last room, so the company takes on plotting, farmhouses, offices and interior renovation too.', 'work0'],
+  ['New ventures', 'From building sites to building teams', 'Every building depends on finding the right people. The business carries that into staffing, with <a href="https://landmarkitstaffing.com/">LandmarkIT</a> and <a href="https://lemoraglobal.com/">Lemora Global</a>.', 'work1'],
+  ['Today', '100+ projects completed', 'After more than 35 years, the company still works from Banjara Hills and still builds floor by floor.', 'hyd2'],
+];
+page('journey.html', 'Our journey | Landmark Constructions', 'How civil engineer ' + site.ceo + ' started Landmark Constructions in Hyderabad, and how it grew from multi-storey buildings to hostels, interiors and staffing.', `
+<section class="wrap head"><h1>One engineer, one city, 100+ projects</h1><p>How Landmark Constructions began, what it builds and why it grew into new businesses.</p></section>
+<ol class="wrap block flush journey">${journey.map(([w, h, t, i]) => `<li><p class="when">${w}</p><div><h2>${h}</h2><p>${t}</p></div>${i ? pic(i, '(max-width:800px) 100vw, 40vw') : ''}</li>`).join('')}</ol>
+<section class="record deliver"><div class="wrap"><h2>What we deliver</h2><dl><div><dt>One team</dt><dd>for land, structure and interiors</dd></div><div><dt>A clear plan</dt><dd>with an estimate you review before work starts</dd></div><div><dt>A proper handover</dt><dd>walking through the finished work together</dd></div></dl></div></section>${cta}`);
 
 page('ventures.html', 'Our ventures | Landmark Constructions', 'Landmark Constructions and its sister companies: LandmarkIT in IT staffing and software, and Lemora Global in staffing and workforce solutions.', `
 <section class="wrap head"><h1>From building sites to building teams</h1><p>Landmark began in construction. Over the years the business has grown into IT staffing and wider workforce hiring, through two sister companies.</p></section>
@@ -184,7 +204,7 @@ page('ventures.html', 'Our ventures | Landmark Constructions', 'Landmark Constru
 const opts = (name, list) => list.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('');
 const planner = `<section class="planner"><div class="wrap"><div><h2>Plan your project</h2><p>Answer a few questions and we’ll turn them into a clear message you can send us. Nothing is sent or stored until you choose to send it.</p></div>
 <form id="planner" data-wa="${site.whatsapp}" data-email="${site.email}">
-<fieldset><legend>What do you need?</legend><div class="opts">${opts('Work', ['Hostel', 'Multi-storey building', 'Farmhouse', 'Office or interiors', 'Plotting', 'Something else'])}</div></fieldset>
+<fieldset><legend>What do you need?</legend><div class="opts">${opts('Work', ['Hostel', 'Multi-storey building', 'Farmhouse', 'Office or interiors', 'Plotting', 'Mosque', 'Something else'])}</div></fieldset>
 <fieldset><legend>When would you like to start?</legend><div class="opts">${opts('Start', ['As soon as possible', 'Within 3 months', 'Later', 'Just exploring'])}</div></fieldset>
 <div class="fields"><label>Location<input name="Location" autocomplete="off" required placeholder="For example, Gachibowli"></label><label>Approximate size<input name="Size" autocomplete="off" placeholder="For example, 300 sq yards"></label><label>Your name<input name="Name" autocomplete="name" required></label><label>Your phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
 <button class="btn">Prepare my message</button>

@@ -29,3 +29,18 @@ Stock photos from Unsplash (https://unsplash.com/license). They illustrate types
 - workers4: Glenov Brankovic, https://unsplash.com/photos/a-group-of-men-standing-on-top-of-a-construction-site-DWp5nUqTn6E
 - workers5: Ivan Henao, https://unsplash.com/photos/man-kneeling-on-unfinished-building-during-daytime-04rZ7R1fKhY
 - hyd2: Om Verma, https://unsplash.com/photos/cityscape-featuring-multiple-modern-skyscrapers-and-roads-n0O1KjoUem4
+- block0: Wiktor Karkocha, https://unsplash.com/photos/white-concrete-building-at-daytime-Dt3y3dQR6Qk
+- block1: Anders Holm-Jensen, https://unsplash.com/photos/brown-concrete-building-under-blue-sky-during-daytime-urYCLa2G4Lg
+- work0: Hammer Group, https://unsplash.com/photos/a-large-conference-room-with-a-long-table-and-chairs-bEBLQQPhqi8
+- work1: Petr, https://unsplash.com/photos/office-workspace-with-rows-of-desks-Ugnm0F4e00U
+- work2: Musemind, https://unsplash.com/photos/a-room-with-a-desk-and-a-chair-srTPWPbK0Dg
+- kitchen0: Medea Dzagnidze, https://unsplash.com/photos/a-modern-kitchen-with-marble-counter-tops-and-stools-1jy1WNfqHos
+- kitchen1: Kam Idris, https://unsplash.com/photos/a-kitchen-with-a-table-and-chairs-3-GXEUE_sCc
+- bath0: POOJAN THANEKAR, https://unsplash.com/photos/modern-bathroom-design-with-elegant-lighting-lXHnEe5AGVo
+- villa0: Elite prop, https://unsplash.com/photos/a-car-is-parked-in-front-of-a-house-hmlP-v0vJ5o
+- villa1: Tim Schmidbauer, https://unsplash.com/photos/a-modern-luxurious-house-sits-among-palm-trees-_tEBCVrEnyo
+- villa2: Salman Saqib, https://unsplash.com/photos/a-3d-rendering-of-a-modern-house-with-a-pergolated-roof-JUh-heqpKms
+- plots0: Scott Blake, https://unsplash.com/photos/an-aerial-view-of-a-road-intersection-in-the-middle-of-nowhere-kNs49OME880
+- plots1: Iain, https://unsplash.com/photos/aerial-view-of-a-new-housing-development-construction-site-nsevmnDU7FM
+- plots2: Zoshua Colah, https://unsplash.com/photos/aerial-view-of-a-town-with-a-long-road-LZXxTJcjv3A
+- plans0: Nwar Igbariah, https://unsplash.com/photos/person-holding-black-magnifying-glass-AteFNIFVGdo
