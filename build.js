@@ -166,7 +166,7 @@ ${body}
 <div><p>Sister companies<br><a href="https://lemoraglobal.com/">Lemora Global</a><br><a href="https://landmarkitstaffing.com/">LandmarkIT</a></p><p>${site.address || 'Banjara Hills, Hyderabad, Telangana'}</p></div>
 <p class="fine">Photographs on this site illustrate the types of work we do and are not pictures of specific completed projects.</p>
 </div></footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js" defer></script>${file === 'index.html' ? '\n<script src="assets/hero.js" defer></script>' : ''}
 </body>
 </html>
 `);
@@ -187,7 +187,7 @@ const steps = `<ol><li><strong>Site visit</strong>We look at the land or the spa
 const quotes = testimonials.length ? `<section class="wrap block"><h2>What our clients say</h2><div class="quotes">${testimonials.map(t => `<figure><blockquote>${t.quote}</blockquote><figcaption><strong>${t.name}</strong>${t.project}</figcaption></figure>`).join('')}</div></section>` : '';
 
 page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Construction, commercial interiors and renovation in Hyderabad. 35+ years in business and 100+ projects, including houses, apartments, plotting ventures, offices and interiors.', `
-<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, from the plot up.</h1><p>Houses, apartments, plotting ventures, offices and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div></section>
+<section class="hero anim"><canvas id="build" role="img" aria-label="Animation of an apartment building in Hyderabad going up floor by floor"></canvas><noscript>${pic('site0', '100vw', true)}</noscript><div class="wrap"><h1>We build Hyderabad, from the plot up.</h1><p>Houses, apartments, plotting ventures, offices and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div><button class="pause" type="button">Pause animation</button></section>
 <section class="wrap block"><div class="intro"><h2>From open land to finished rooms</h2><p>Landmark Constructions works across the whole job: preparing the land, raising the structure and finishing the interiors.</p></div>${tiles(categories)}</section>
 <section class="record"><div class="wrap">
 <svg class="tower" viewBox="0 0 270 430" role="img" aria-label="Drawing of a ten-floor building">${floors}<path d="M0 418h270" stroke="currentColor" stroke-width="3"/></svg>
