@@ -37,7 +37,6 @@ Stock photos from Unsplash (https://unsplash.com/license). They illustrate types
 - kitchen0: Medea Dzagnidze, https://unsplash.com/photos/a-modern-kitchen-with-marble-counter-tops-and-stools-1jy1WNfqHos
 - kitchen1: Kam Idris, https://unsplash.com/photos/a-kitchen-with-a-table-and-chairs-3-GXEUE_sCc
 - bath0: POOJAN THANEKAR, https://unsplash.com/photos/modern-bathroom-design-with-elegant-lighting-lXHnEe5AGVo
-- villa0: Elite prop, https://unsplash.com/photos/a-car-is-parked-in-front-of-a-house-hmlP-v0vJ5o
 - villa1: Tim Schmidbauer, https://unsplash.com/photos/a-modern-luxurious-house-sits-among-palm-trees-_tEBCVrEnyo
 - villa2: Salman Saqib, https://unsplash.com/photos/a-3d-rendering-of-a-modern-house-with-a-pergolated-roof-JUh-heqpKms
 - plots0: Scott Blake, https://unsplash.com/photos/an-aerial-view-of-a-road-intersection-in-the-middle-of-nowhere-kNs49OME880

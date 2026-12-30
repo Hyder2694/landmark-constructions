@@ -19,17 +19,56 @@ const areas = ['Banjara Hills', 'HITEC City', 'Gachibowli', 'Kondapur'];
 
 const categories = [
   {
-    file: 'buildings.html', nav: 'Buildings', title: 'Hostels and multi-storey buildings',
-    img: 'apt0', short: 'Hostels, apartments and commercial blocks, up to 10 floors.',
-    lead: 'Hostels are a large part of what we build, mostly around HITEC City and Gachibowli. We also take on apartments and commercial blocks up to 10 floors.',
+    file: 'homes.html', nav: 'Homes', title: 'Houses and apartments',
+    img: 'villa2', short: 'Independent houses, duplexes and apartment buildings.',
+    lead: 'We do a lot of residential work: individual houses for families, and apartment buildings from a few flats to 10 floors.',
+    scopeTitle: 'What we build',
+    scope: [
+      ['Independent houses', 'Single-storey and duplex homes, built on your plot around how your family lives.'],
+      ['Apartment buildings', 'Flats with parking, lifts, water storage and power backup planned into the structure.'],
+      ['Rebuilds', 'Taking down an older house and building a new home or a small block of flats in its place.'],
+      ['Added floors', 'Extra storeys on an existing home, once a structural check shows it can carry them.'],
+    ],
+    gallery: [['block0', 'Apartment block with balconies'], ['apt0', 'Apartment building'], ['apt3', 'Residential blocks'], ['living0', 'Family living room'], ['block1', 'Mid-rise apartments'], ['kitchen1', 'Kitchen and dining']],
+  },
+  {
+    file: 'plotting.html', nav: 'Plotting', title: 'Plotting ventures',
+    img: 'plots0', short: 'Open land turned into laid-out plots, ready to build on.',
+    lead: 'Plotting ventures are a major part of our work. We take open land through survey, levelling, roads and drainage, until every plot is marked and ready to build on.',
+    scopeTitle: 'What the work includes',
+    scope: [
+      ['Survey and marking', 'Boundaries, levels and plot lines set out on the ground.'],
+      ['Levelling', 'Clearing, cutting, filling and compacting.'],
+      ['Roads and drainage', 'Internal roads, kerbs, storm-water drains and culverts.'],
+      ['Utilities', 'Water lines, sewer lines, electrical poles and street lighting.'],
+    ],
+    gallery: [['plots1', 'Internal roads around new plots'], ['plots2', 'Open land beside a main road'], ['workers2', 'Groundwork and services'], ['workers0', 'Foundation work']],
+  },
+  {
+    file: 'interiors.html', nav: 'Interiors', title: 'Offices and interior renovation',
+    img: 'office2', short: 'Office fit-outs, reception areas and full home renovations.',
+    lead: 'We fit out new offices and renovate homes and commercial spaces. The same team handles civil changes, electrical, plumbing, ceilings, flooring and joinery.',
+    scopeTitle: 'What we can change',
+    scope: [
+      ['Office fit-outs', 'Cabins, glass partitions, meeting rooms, workstations and pantry areas.'],
+      ['Reception and lobbies', 'Stone, timber panelling and lighting for the first space visitors see.'],
+      ['Home renovation', 'Living rooms, bedrooms, kitchens and bathrooms, one room at a time or the whole house.'],
+      ['Building services', 'Rewiring, replumbing, air conditioning points, false ceilings and waterproofing.'],
+    ],
+    gallery: [['work0', 'Meeting room behind glass'], ['kitchen0', 'Modular kitchen'], ['work2', 'Private office'], ['bath0', 'Bathroom in stone and wood tones'], ['work1', 'Open workspace'], ['office1', 'Reception in stone and timber'], ['living0', 'Living room renovation'], ['living2', 'Light, neutral lounge'], ['office3', 'Double-height lobby']],
+  },
+  {
+    file: 'buildings.html', nav: 'Buildings', title: 'Commercial buildings and hostels',
+    img: 'site5', short: 'Shops, office blocks and hostels, up to 10 floors.',
+    lead: 'We build multi-storey commercial buildings up to 10 floors, including office blocks, shops and hostels.',
     scopeTitle: 'What we take on',
     scope: [
+      ['Office blocks', 'Office floors built as a finished building, or as a shell ready for tenants.'],
+      ['Shops and showrooms', 'Street-level retail with parking, storage and offices above.'],
       ['Hostels', 'Rooms, shared bathrooms, dining and common areas, planned around how many people will live there.'],
-      ['Apartments', 'Residential blocks with parking, lifts, water storage and power backup worked into the structure.'],
-      ['Commercial blocks', 'Shops and office floors, built as a finished building or as a shell ready for tenants.'],
-      ['Added floors', 'Extra storeys on an existing building, once a structural check shows it can carry them.'],
+      ['Mixed-use buildings', 'Shops below with offices or flats above, with separate access for each.'],
     ],
-    gallery: [['apt3', 'Residential blocks'], ['hostel2', 'Shared room with fitted lighting'], ['site5', 'Multi-storey frame'], ['hostel4', 'Hostel room with study desk'], ['block0', 'Apartment block with balconies'], ['hostel1', 'Bunk room'], ['block1', 'Mid-rise apartments'], ['apt1', 'High-rise residential']],
+    gallery: [['hostel2', 'Shared room with fitted lighting'], ['work1', 'Open office floor'], ['apt1', 'High-rise building'], ['hostel4', 'Hostel room with study desk']],
   },
   {
     file: 'mosques.html', nav: 'Mosques', title: 'Mosques',
@@ -56,33 +95,7 @@ const categories = [
       ['Boundary and access', 'Compound wall, gate, driveway and parking.'],
       ['Grounds', 'Lawns, planting beds, paved seating and outdoor lighting.'],
     ],
-    gallery: [['villa0', 'Two-storey home at dusk'], ['villa2', 'Lawn, pergola and terrace'], ['villa1', 'Upper floor above the garden'], ['farm1', 'Tiled roof and lawn'], ['living1', 'Living room opening to the garden'], ['living3', 'Family lounge'], ['kitchen1', 'Kitchen and dining']],
-  },
-  {
-    file: 'interiors.html', nav: 'Interiors', title: 'Offices and interior renovation',
-    img: 'office2', short: 'Office fit-outs, reception areas and full home renovations.',
-    lead: 'We fit out new offices and renovate homes and commercial spaces. The same team handles civil changes, electrical, plumbing, ceilings, flooring and joinery.',
-    scopeTitle: 'What we can change',
-    scope: [
-      ['Office fit-outs', 'Cabins, glass partitions, meeting rooms, workstations and pantry areas.'],
-      ['Reception and lobbies', 'Stone, timber panelling and lighting for the first space visitors see.'],
-      ['Home renovation', 'Living rooms, bedrooms, kitchens and bathrooms, one room at a time or the whole house.'],
-      ['Building services', 'Rewiring, replumbing, air conditioning points, false ceilings and waterproofing.'],
-    ],
-    gallery: [['work0', 'Meeting room behind glass'], ['kitchen0', 'Modular kitchen'], ['work2', 'Private office'], ['bath0', 'Bathroom in stone and wood tones'], ['work1', 'Open workspace'], ['office1', 'Reception in stone and timber'], ['living0', 'Living room renovation'], ['living2', 'Light, neutral lounge'], ['office3', 'Double-height lobby']],
-  },
-  {
-    file: 'plotting.html', nav: 'Plotting', title: 'Plotting and land development',
-    img: 'plots0', short: 'Turning open land into plots that are ready to build on.',
-    lead: 'Before a plot can be sold or built on, the ground needs work. We take open land through levelling, roads, drainage and marked boundaries.',
-    scopeTitle: 'What the work includes',
-    scope: [
-      ['Survey and marking', 'Boundaries, levels and plot lines set out on the ground.'],
-      ['Levelling', 'Clearing, cutting, filling and compacting.'],
-      ['Roads and drainage', 'Internal roads, kerbs, storm-water drains and culverts.'],
-      ['Utilities', 'Water lines, sewer lines, electrical poles and street lighting.'],
-    ],
-    gallery: [['plots1', 'Internal roads around new plots'], ['plots2', 'Open land beside a main road'], ['workers2', 'Groundwork and services'], ['workers0', 'Foundation work']],
+    gallery: [['villa1', 'Upper floor above the garden'], ['farm1', 'Tiled roof and lawn'], ['living1', 'Living room opening to the garden'], ['living3', 'Family lounge']],
   },
 ];
 
@@ -112,7 +125,7 @@ const art = c => `<path d="M9 45A27 27 0 0 1 47 11" fill="none" stroke="#c4964a"
 const mark = `<svg viewBox="0 0 64 64" aria-hidden="true">${art('currentColor')}</svg>`;
 const lockup = `${mark}<span class="word">Landmark<small>Constructions</small></span>`;
 fs.writeFileSync('assets/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 76 76"><rect x="-6" y="-4" width="76" height="76" rx="10" fill="#06213f"/>${art('#fff')}</svg>\n`);
-const nav = [['projects.html', 'Projects'], ...categories.map(c => [c.file, c.nav]), ['journey.html', 'Our journey'], ['ventures.html', 'Our ventures'], ['about.html', 'About']];
+const nav = [['projects.html', 'Projects'], ...categories.map(c => [c.file, c.nav]), ['journey.html', 'Our journey'], ['ventures.html', 'Our group'], ['about.html', 'About']];
 
 const page = (file, title, desc, body) => {
   const path = file === 'index.html' ? '/' : '/' + file;
@@ -173,19 +186,19 @@ const care = `<section class="care"><div class="wrap"><div class="intro"><h2>How
 const steps = `<ol><li><strong>Site visit</strong>We look at the land or the space and talk through what you want.</li><li><strong>Plan and estimate</strong>You get a scope of work and an estimate to review before anything starts.</li><li><strong>Construction</strong>Structure first, then services, then finishes.</li><li><strong>Handover</strong>We walk through the finished work with you and note anything left to fix.</li></ol>`;
 const quotes = testimonials.length ? `<section class="wrap block"><h2>What our clients say</h2><div class="quotes">${testimonials.map(t => `<figure><blockquote>${t.quote}</blockquote><figcaption><strong>${t.name}</strong>${t.project}</figcaption></figure>`).join('')}</div></section>` : '';
 
-page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Construction, commercial interiors and renovation in Hyderabad. 35+ years in business and 100+ projects, including hostels and buildings up to 10 floors.', `
-<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, floor by floor.</h1><p>Hostels, multi-storey buildings, mosques, offices, farmhouses and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div></section>
+page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Construction, commercial interiors and renovation in Hyderabad. 35+ years in business and 100+ projects, including houses, apartments, plotting ventures, offices and interiors.', `
+<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, from the plot up.</h1><p>Houses, apartments, plotting ventures, offices and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div></section>
 <section class="wrap block"><div class="intro"><h2>From open land to finished rooms</h2><p>Landmark Constructions works across the whole job: preparing the land, raising the structure and finishing the interiors.</p></div>${tiles(categories)}</section>
 <section class="record"><div class="wrap">
 <svg class="tower" viewBox="0 0 270 430" role="img" aria-label="Drawing of a ten-floor building">${floors}<path d="M0 418h270" stroke="currentColor" stroke-width="3"/></svg>
 <div><h2>Three and a half decades of building</h2><dl><div><dt>35+ years</dt><dd>in the construction business</dd></div><div><dt>100+ projects</dt><dd>completed</dd></div><div><dt>10 floors</dt><dd>our tallest buildings</dd></div></dl></div>
 </div></section>
-<section class="wrap block split"><div><h2>Where we work</h2><p>Our office is in Banjara Hills. Much of our hostel work is in HITEC City and Gachibowli, close to the offices and campuses that need it.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('hyd2', '(max-width:800px) 100vw, 50vw')}</section>
+<section class="wrap block split"><div><h2>Where we work</h2><p>Our office is in Banjara Hills. We build homes, offices and commercial buildings across the city, and take on plotting ventures and interior work.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('hyd2', '(max-width:800px) 100vw, 50vw')}</section>
 <section class="wrap block scope flush"><div><h2>Simple from the first call</h2><p class="note">You always know which stage your project is at and what comes next.</p><a class="btn" href="contact.html#planner">Plan your project</a></div>${steps}</section>
 ${care}${quotes}${cta}`);
 
-page('projects.html', 'Projects | Landmark Constructions', 'The kinds of projects Landmark Constructions builds in Hyderabad: hostels, multi-storey buildings, farmhouses, offices, interiors and plotting.', `
-<section class="wrap head"><h1>What we build</h1><p>We have completed more than 100 projects around Hyderabad. They fall into five kinds of work.</p></section>
+page('projects.html', 'Projects | Landmark Constructions', 'The kinds of projects Landmark Constructions builds in Hyderabad: houses, apartments, plotting ventures, offices, interiors, commercial buildings, mosques and farmhouses.', `
+<section class="wrap head"><h1>What we build</h1><p>We have completed more than 100 projects around Hyderabad. They fall into six kinds of work.</p></section>
 <section class="wrap block flush">${tiles(categories)}</section>${cta}`);
 
 for (const c of categories) page(c.file, `${c.title} | Landmark Constructions`, c.lead.split('. ')[0].replace(/\.$/, '') + '. Landmark Constructions, Hyderabad.', `
@@ -206,13 +219,14 @@ const journey = [
   ['1989', 'A degree in civil engineering', `${site.ceo} graduates as a civil engineer.`, 'plans0'],
   ['The first sites', 'Learning on multi-storey projects', 'The first work is assisting on multi-storey buildings: seeing how a structure is planned, poured and finished, one floor at a time.', 'workers4'],
   ['1990', 'Starting the business', `${site.ceo} starts a construction business in Hyderabad. It is the beginning of Landmark Constructions.`, 'site0'],
+  ['Homes for families', 'Houses and apartments', 'Residential work becomes a steady part of the business: individual houses for families, and apartment buildings with several floors of homes. <a href="homes.html">See our residential work</a>.', 'villa2'],
   ['Across the city', 'Building mosques', 'The company builds many mosques in and around Hyderabad. They bring wide prayer halls, domes and minarets, and a whole community that will use the finished building. <a href="mosques.html">See our mosque work</a>.', 'mosque2'],
-  ['Going west', 'Hostels and taller buildings', 'As offices fill HITEC City and Gachibowli, people need somewhere to live nearby. Hostels become a large part of the work, alongside buildings of up to 10 floors.', 'block0'],
-  ['Beyond the structure', 'Farmhouses, interiors and plotting', 'Clients want one team from the land to the last room, so the company takes on plotting, farmhouses, offices and interior renovation too.', 'work0'],
+  ['From open land', 'Plotting ventures', 'The company moves a step earlier in the process, turning open land into laid-out ventures with roads, drainage and marked plots. <a href="plotting.html">See our plotting work</a>.', 'plots0'],
+  ['Going west', 'Offices, interiors and taller buildings', 'As HITEC City and Gachibowli grow, so does the work there: office interiors, renovations, commercial buildings and hostels, up to 10 floors.', 'work0'],
   ['New ventures', 'From building sites to building teams', 'Every building depends on finding the right people. The business carries that into staffing, with <a href="https://landmarkitstaffing.com/">LandmarkIT</a> and <a href="https://lemoraglobal.com/">Lemora Global</a>.', 'work1'],
   ['Today', '100+ projects completed', 'After more than 35 years, the company still works from Banjara Hills and still builds floor by floor.', 'hyd2'],
 ];
-page('journey.html', 'Our journey | Landmark Constructions', 'How civil engineer ' + site.ceo + ' started Landmark Constructions in Hyderabad, and how it grew from multi-storey buildings to hostels, interiors and staffing.', `
+page('journey.html', 'Our journey | Landmark Constructions', 'How civil engineer ' + site.ceo + ' started Landmark Constructions in Hyderabad, and how it grew from multi-storey buildings to homes, plotting ventures, interiors and staffing.', `
 <section class="wrap head"><h1>One engineer, one city, 100+ projects</h1><p>How Landmark Constructions began, what it builds and why it grew into new businesses.</p></section>
 <ol class="wrap block flush journey">${journey.map(([w, h, t, i]) => `<li><p class="when">${w}</p><div><h2>${h}</h2><p>${t}</p></div>${i ? pic(i, '(max-width:800px) 100vw, 40vw') : ''}</li>`).join('')}</ol>
 <section class="record deliver"><div class="wrap"><h2>What we deliver</h2><dl><div><dt>One team</dt><dd>for land, structure and interiors</dd></div><div><dt>A clear plan</dt><dd>with an estimate you review before work starts</dd></div><div><dt>A proper handover</dt><dd>walking through the finished work together</dd></div></dl></div></section>${cta}`);
@@ -227,7 +241,7 @@ page('ventures.html', 'Our ventures | Landmark Constructions', 'Landmark Constru
 const opts = (name, list) => list.map(o => `<label><input type="radio" name="${name}" value="${o}" required><span>${o}</span></label>`).join('');
 const planner = `<section class="planner"><div class="wrap"><div><h2>Plan your project</h2><p>Answer a few questions and we’ll turn them into a clear message you can send us. Nothing is sent or stored until you choose to send it.</p></div>
 <form id="planner" data-wa="${site.whatsapp}" data-email="${site.email}">
-<fieldset><legend>What do you need?</legend><div class="opts">${opts('Work', ['Hostel', 'Multi-storey building', 'Farmhouse', 'Office or interiors', 'Plotting', 'Mosque', 'Something else'])}</div></fieldset>
+<fieldset><legend>What do you need?</legend><div class="opts">${opts('Work', ['Independent house', 'Apartments', 'Plotting venture', 'Office or interiors', 'Commercial building', 'Hostel', 'Mosque', 'Farmhouse', 'Something else'])}</div></fieldset>
 <fieldset><legend>When would you like to start?</legend><div class="opts">${opts('Start', ['As soon as possible', 'Within 3 months', 'Later', 'Just exploring'])}</div></fieldset>
 <div class="fields"><label>Location<input name="Location" autocomplete="off" required placeholder="For example, Gachibowli"></label><label>Approximate size<input name="Size" autocomplete="off" placeholder="For example, 300 sq yards"></label><label>Your name<input name="Name" autocomplete="name" required></label><label>Your phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
 <button class="btn">Prepare my message</button>
