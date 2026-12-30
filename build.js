@@ -1,0 +1,181 @@
+// Generates the site's HTML pages. Edit the details below, then run: node build.js
+const fs = require('fs');
+
+const site = {
+  name: 'Landmark Constructions',
+  url: 'https://landmarkconstruction.in',
+  phone: '',     // e.g. '+91 98765 43210'
+  whatsapp: '',  // digits only with country code
+  email: '',
+  address: '',   // full office address
+};
+
+// Real client quotes only, with the client's permission. The section appears once there is one.
+// { quote: '...', name: '...', project: 'Hostel, Gachibowli' }
+const testimonials = [];
+
+const areas = ['Banjara Hills', 'HITEC City', 'Gachibowli', 'Kondapur'];
+
+const categories = [
+  {
+    file: 'buildings.html', nav: 'Hostels & buildings', title: 'Hostels and multi-storey buildings',
+    img: 'apt0', short: 'Hostels, apartments and commercial blocks, up to 10 floors.',
+    lead: 'Hostels are a large part of what we build, mostly around HITEC City and Gachibowli. We also take on apartments and commercial blocks up to 10 floors.',
+    scopeTitle: 'What we take on',
+    scope: [
+      ['Hostels', 'Rooms, shared bathrooms, dining and common areas, planned around how many people will live there.'],
+      ['Apartments', 'Residential blocks with parking, lifts, water storage and power backup worked into the structure.'],
+      ['Commercial blocks', 'Shops and office floors, built as a finished building or as a shell ready for tenants.'],
+      ['Added floors', 'Extra storeys on an existing building, once a structural check shows it can carry them.'],
+    ],
+    gallery: [['apt3', 'Residential blocks'], ['hostel2', 'Shared room with fitted lighting'], ['site5', 'Multi-storey frame'], ['hostel4', 'Hostel room with study desk'], ['apt1', 'High-rise residential'], ['hostel1', 'Bunk room']],
+  },
+  {
+    file: 'farmhouses.html', nav: 'Farmhouses', title: 'Farmhouses',
+    img: 'farm0', short: 'Weekend homes and family retreats on open land.',
+    lead: 'A farmhouse has to work with its land: the shade, the slope, the water and the road in. We build the house and the grounds around it as one job.',
+    scopeTitle: 'What a farmhouse project covers',
+    scope: [
+      ['The house', 'Single or double storey, with verandahs, courtyards and wide openings where the site allows.'],
+      ['Water and power', 'Borewell connection, storage, drainage and electrical supply for a plot away from city lines.'],
+      ['Boundary and access', 'Compound wall, gate, driveway and parking.'],
+      ['Grounds', 'Lawns, planting beds, paved seating and outdoor lighting.'],
+    ],
+    gallery: [['farm1', 'Tiled roof and lawn'], ['living1', 'Living room opening to the garden'], ['farm2', 'Shaded garden front'], ['living3', 'Family lounge']],
+  },
+  {
+    file: 'interiors.html', nav: 'Offices & interiors', title: 'Offices and interior renovation',
+    img: 'office2', short: 'Office fit-outs, reception areas and full home renovations.',
+    lead: 'We fit out new offices and renovate homes and commercial spaces. The same team handles civil changes, electrical, plumbing, ceilings, flooring and joinery.',
+    scopeTitle: 'What we can change',
+    scope: [
+      ['Office fit-outs', 'Cabins, glass partitions, meeting rooms, workstations and pantry areas.'],
+      ['Reception and lobbies', 'Stone, timber panelling and lighting for the first space visitors see.'],
+      ['Home renovation', 'Living rooms, bedrooms, kitchens and bathrooms, one room at a time or the whole house.'],
+      ['Building services', 'Rewiring, replumbing, air conditioning points, false ceilings and waterproofing.'],
+    ],
+    gallery: [['office1', 'Reception in stone and timber'], ['living0', 'Living room renovation'], ['office0', 'Open meeting space'], ['living2', 'Light, neutral lounge'], ['office3', 'Double-height lobby'], ['living4', 'Reading corner']],
+  },
+  {
+    file: 'plotting.html', nav: 'Plotting', title: 'Plotting and land development',
+    img: 'workers0', short: 'Turning open land into plots that are ready to build on.',
+    lead: 'Before a plot can be sold or built on, the ground needs work. We take open land through levelling, roads, drainage and marked boundaries.',
+    scopeTitle: 'What the work includes',
+    scope: [
+      ['Survey and marking', 'Boundaries, levels and plot lines set out on the ground.'],
+      ['Levelling', 'Clearing, cutting, filling and compacting.'],
+      ['Roads and drainage', 'Internal roads, kerbs, storm-water drains and culverts.'],
+      ['Utilities', 'Water lines, sewer lines, electrical poles and street lighting.'],
+    ],
+    gallery: [['workers2', 'Groundwork and services'], ['workers4', 'Foundation and slab work'], ['workers5', 'First structure on site'], ['hyd2', 'Hyderabad’s western corridor']],
+  },
+];
+
+const alt = {
+  site0: 'Mid-rise concrete building under construction with scaffolding', site2: 'Workers on a building frame at sunset',
+  site5: 'Multi-storey concrete frame under construction', apt0: 'White multi-storey residential building',
+  apt1: 'Tall residential tower', apt3: 'Residential blocks seen from above', hostel1: 'Room with timber bunk beds',
+  hostel2: 'Shared room with a row of made beds', hostel4: 'Hostel room with bunk bed and desk', farm0: 'White farmhouse with a tiled roof at dusk',
+  farm1: 'House with a tiled roof beside a lawn', farm2: 'House front covered in greenery', living0: 'Living room with grey sofa and wooden tables',
+  living1: 'Living room with tall windows and a fireplace', living2: 'Cream living room with round mirrors', living3: 'White living room with large windows',
+  living4: 'Yellow armchair beside a floor lamp', office0: 'Open office with a long meeting table', office1: 'Reception desk with marble and timber panelling',
+  office2: 'Office corridor with glass partitions', office3: 'Double-height lobby with stone floor', workers0: 'Site team standing beside a large foundation',
+  workers2: 'Workers fixing reinforcement on a slab', workers3: 'Workers tying steel columns', workers4: 'Workers on a concrete slab',
+  workers5: 'Worker on an unfinished concrete floor', hyd2: 'Glass towers and a flyover in Hyderabad',
+};
+
+const pic = (id, sizes = '100vw', eager = false) =>
+  `<img src="images/${id}-1600.webp" srcset="images/${id}-800.webp 800w, images/${id}-1600.webp 1600w" sizes="${sizes}" width="1600" height="1066" alt="${alt[id]}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+
+const mark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12h7v16zM13 28V4h7v24zM22 28V17h6v11z" fill="currentColor"/></svg>';
+const nav = [['projects.html', 'Projects'], ...categories.map(c => [c.file, c.nav]), ['about.html', 'About']];
+
+const page = (file, title, desc, body) => {
+  const path = file === 'index.html' ? '/' : '/' + file;
+  const links = nav.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  fs.writeFileSync(file, `<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${site.url}${path}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${site.url}${path}">
+<meta property="og:image" content="${site.url}/images/og.jpg">
+<meta name="theme-color" content="#0f332d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">${mark}<span>Landmark<br>Constructions</span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main">${links}<a class="btn" href="contact.html"${file === 'contact.html' ? ' aria-current="page"' : ''}>Contact us</a></nav>
+</div></header>
+<main id="main">
+${body}
+</main>
+<footer><div class="wrap">
+<div><a class="brand" href="index.html">${mark}<span>Landmark<br>Constructions</span></a><p>Building in Hyderabad for 35 years.</p></div>
+<nav aria-label="Footer">${links}<a href="contact.html">Contact</a></nav>
+<div><p>${site.address || 'Banjara Hills, Hyderabad, Telangana'}</p></div>
+<p class="fine">Photographs on this site illustrate the types of work we do and are not pictures of specific completed projects.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+`);
+};
+
+const cta = `<section class="cta"><div class="wrap"><h2>Have a site or a space in mind?</h2><p>Tell us where it is, how big it is and what you want built.</p><a class="btn" href="contact.html">Contact us</a></div></section>`;
+const tiles = list => `<div class="tiles">${list.map(c => `<a class="tile" href="${c.file}">${pic(c.img, '(max-width:700px) 100vw, 50vw')}<span><strong>${c.title}</strong>${c.short}</span></a>`).join('')}</div>`;
+const floors = Array.from({ length: 10 }, (_, i) => `<g style="--i:${i}"><rect x="20" y="${380 - i * 38}" width="200" height="34"/>${[0, 1, 2, 3, 4].map(n => `<rect class="win" x="${32 + n * 37}" y="${388 - i * 38}" width="26" height="18"/>`).join('')}<text x="236" y="${402 - i * 38}">${i + 1}</text></g>`).join('');
+const quotes = testimonials.length ? `<section class="wrap block"><h2>What our clients say</h2><div class="quotes">${testimonials.map(t => `<figure><blockquote>${t.quote}</blockquote><figcaption><strong>${t.name}</strong>${t.project}</figcaption></figure>`).join('')}</div></section>` : '';
+
+page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Construction, commercial interiors and renovation in Hyderabad. 35 years in business and 100+ projects, including hostels and buildings up to 10 floors.', `
+<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, floor by floor.</h1><p>Hostels, multi-storey buildings, offices, farmhouses and interiors. 35 years in the business.</p><a class="btn" href="projects.html">See what we build</a></div></section>
+<section class="wrap block"><div class="intro"><h2>From open land to finished rooms</h2><p>Landmark Constructions works across the whole job: preparing the land, raising the structure and finishing the interiors.</p></div>${tiles(categories)}</section>
+<section class="record"><div class="wrap">
+<svg class="tower" viewBox="0 0 270 430" role="img" aria-label="Drawing of a ten-floor building">${floors}<path d="M0 418h270" stroke="currentColor" stroke-width="3"/></svg>
+<div><h2>Three and a half decades of building</h2><dl><div><dt>35 years</dt><dd>in the construction business</dd></div><div><dt>100+ projects</dt><dd>completed</dd></div><div><dt>10 floors</dt><dd>our tallest buildings</dd></div></dl></div>
+</div></section>
+<section class="wrap block split"><div><h2>Where we work</h2><p>Our office is in Banjara Hills. Much of our hostel work is in HITEC City and Gachibowli, close to the offices and campuses that need it.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('hyd2', '(max-width:800px) 100vw, 50vw')}</section>
+${quotes}${cta}`);
+
+page('projects.html', 'Projects | Landmark Constructions', 'The kinds of projects Landmark Constructions builds in Hyderabad: hostels, multi-storey buildings, farmhouses, offices, interiors and plotting.', `
+<section class="wrap head"><h1>What we build</h1><p>We have completed more than 100 projects around Hyderabad. They fall into four kinds of work.</p></section>
+<section class="wrap block flush">${tiles(categories)}</section>${cta}`);
+
+for (const c of categories) page(c.file, `${c.title} | Landmark Constructions`, c.lead.split('. ')[0].replace(/\.$/, '') + '. Landmark Constructions, Hyderabad.', `
+<section class="wrap head"><h1>${c.title}</h1><p>${c.lead}</p></section>
+<div class="banner">${pic(c.img, '100vw', true)}</div>
+<section class="wrap block scope"><h2>${c.scopeTitle}</h2><dl>${c.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
+<section class="wrap block flush"><h2>The kind of work we do</h2><p class="note">Representative photos, not specific completed projects.</p><div class="gallery">${c.gallery.map(([i, t]) => `<figure>${pic(i, '(max-width:700px) 100vw, 50vw')}<figcaption>${t}</figcaption></figure>`).join('')}</div></section>
+<section class="wrap block flush"><h2>Other work</h2><ul class="more">${categories.filter(o => o !== c).map(o => `<li><a href="${o.file}">${o.title}</a></li>`).join('')}</ul></section>${cta}`);
+
+page('about.html', 'About | Landmark Constructions', 'Landmark Constructions has been building in Hyderabad for 35 years, from its office in Banjara Hills.', `
+<section class="wrap head"><h1>35 years on Hyderabad’s building sites</h1><p>Landmark Constructions is based in Banjara Hills. We have completed more than 100 projects, from interior renovations to buildings of 10 floors.</p></section>
+<div class="banner">${pic('workers3', '100vw', true)}</div>
+<section class="wrap block scope"><h2>How a project runs</h2><ol><li><strong>Site visit</strong>We look at the land or the space and talk through what you want.</li><li><strong>Plan and estimate</strong>You get a scope of work and an estimate to review before anything starts.</li><li><strong>Construction</strong>Structure first, then services, then finishes.</li><li><strong>Handover</strong>We walk through the finished work with you and note anything left to fix.</li></ol></section>
+<section class="wrap block split flush"><div><h2>One company for the whole job</h2><p>Land development, structure and interiors usually mean three contractors. We do all three, so there is one team to call.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('site2', '(max-width:800px) 100vw, 50vw')}</section>${cta}`);
+
+const todo = t => `<span class="todo">${t} to be added</span>`;
+page('contact.html', 'Contact | Landmark Constructions', 'Contact Landmark Constructions in Banjara Hills, Hyderabad, about a construction, renovation or plotting project.', `
+<section class="wrap head"><h1>Tell us about your project</h1><p>We work across Banjara Hills, HITEC City, Gachibowli and Kondapur.</p></section>
+<section class="wrap block flush split top-align"><dl class="contact">
+<div><dt>Phone</dt><dd>${site.phone ? `<a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a>` : todo('Phone number')}</dd></div>
+${site.whatsapp ? `<div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}">Message us on WhatsApp</a></dd></div>` : ''}
+<div><dt>Email</dt><dd>${site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : todo('Email address')}</dd></div>
+<div><dt>Office</dt><dd>${site.address || 'Banjara Hills, Hyderabad<br>' + todo('Full address')}</dd></div></dl>
+<div class="ready"><h2>Helpful to have ready</h2><ul><li>Where the site or space is</li><li>Plot size or floor area</li><li>What you want built or changed</li><li>When you would like to start</li><li>Drawings or photos, if you have them</li></ul></div></section>`);
+
+page('404.html', 'Page not found | Landmark Constructions', 'This page could not be found.', `<section class="wrap head"><h1>We can’t find that page</h1><p>It may have moved. The home page is a good place to start again.</p><a class="btn" href="/">Go to the home page</a></section>`);
+console.log('Built', fs.readdirSync('.').filter(f => f.endsWith('.html')).length, 'pages');
