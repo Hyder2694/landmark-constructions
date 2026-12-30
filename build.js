@@ -1,5 +1,7 @@
 // Generates the site's HTML pages. Edit the details below, then run: node build.js
 const fs = require('fs');
+// Adds a content hash so browsers fetch a file again whenever it changes.
+const asset = f => `${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`;
 
 const site = {
   name: 'Landmark Constructions',
@@ -148,7 +150,7 @@ const page = (file, title, desc, body) => {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wdth,wght@100..125,400..700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="${asset('assets/style.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -166,7 +168,7 @@ ${body}
 <div><p>Sister companies<br><a href="https://lemoraglobal.com/">Lemora Global</a><br><a href="https://landmarkitstaffing.com/">LandmarkIT</a></p><p>${site.address || 'Banjara Hills, Hyderabad, Telangana'}</p></div>
 <p class="fine">Photographs on this site illustrate the types of work we do and are not pictures of specific completed projects.</p>
 </div></footer>
-<script src="assets/site.js" defer></script>${file === 'index.html' ? '\n<script src="assets/hero.js" defer></script>' : ''}
+<script src="${asset('assets/site.js')}" defer></script>${file === 'index.html' ? `\n<script src="${asset('assets/hero.js')}" defer></script>` : ''}
 </body>
 </html>
 `);
