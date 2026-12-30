@@ -5,7 +5,7 @@ const site = {
   name: 'Landmark Constructions',
   url: 'https://landmarkconstruction.in',
   phone: '+91 98494 96441',     // e.g. '+91 98765 43210'
-  whatsapp: '',  // digits only with country code
+  whatsapp: '919849496441',  // digits only with country code
   email: 'hyder@landmarkgroup.info',
   address: 'SSK Building, Naveen Nagar, Banjara Hills, Hyderabad, Telangana 500034',   // full office address
   ceo: 'Ayub Hyder',
@@ -19,7 +19,7 @@ const areas = ['Banjara Hills', 'HITEC City', 'Gachibowli', 'Kondapur'];
 
 const categories = [
   {
-    file: 'buildings.html', nav: 'Hostels & buildings', title: 'Hostels and multi-storey buildings',
+    file: 'buildings.html', nav: 'Buildings', title: 'Hostels and multi-storey buildings',
     img: 'apt0', short: 'Hostels, apartments and commercial blocks, up to 10 floors.',
     lead: 'Hostels are a large part of what we build, mostly around HITEC City and Gachibowli. We also take on apartments and commercial blocks up to 10 floors.',
     scopeTitle: 'What we take on',
@@ -27,10 +27,23 @@ const categories = [
       ['Hostels', 'Rooms, shared bathrooms, dining and common areas, planned around how many people will live there.'],
       ['Apartments', 'Residential blocks with parking, lifts, water storage and power backup worked into the structure.'],
       ['Commercial blocks', 'Shops and office floors, built as a finished building or as a shell ready for tenants.'],
-      ['Mosques', 'Prayer halls, domes, minarets and washing areas for communities in and around the city.'],
       ['Added floors', 'Extra storeys on an existing building, once a structural check shows it can carry them.'],
     ],
     gallery: [['apt3', 'Residential blocks'], ['hostel2', 'Shared room with fitted lighting'], ['site5', 'Multi-storey frame'], ['hostel4', 'Hostel room with study desk'], ['block0', 'Apartment block with balconies'], ['hostel1', 'Bunk room'], ['block1', 'Mid-rise apartments'], ['apt1', 'High-rise residential']],
+  },
+  {
+    file: 'mosques.html', nav: 'Mosques', title: 'Mosques',
+    img: 'mosque0', short: 'Prayer halls, domes and minarets for communities across the city.',
+    lead: 'We have built many mosques in and around Hyderabad. Each one is shaped by its community: how many people pray there, how the plot faces and how the building may need to grow.',
+    scopeTitle: 'What a mosque project covers',
+    scope: [
+      ['Prayer halls', 'Wide, open halls set out to the qibla, with clear rows, daylight and good airflow.'],
+      ['Domes and minarets', 'Structural work and finishing for the parts of the building people see first.'],
+      ['Washing areas', 'Wudu areas with proper drainage, non-slip floors and steady water supply.'],
+      ['Extensions and repairs', 'Added floors, larger halls and renovation, planned around prayer times where possible.'],
+    ],
+    note: 'These photos show mosques built by others, to illustrate the style of work.',
+    gallery: [['mosque1', 'Neighbourhood mosque'], ['mosque3', 'Carpeted prayer hall and chandelier'], ['mosque2', 'Arcade beside a courtyard'], ['mosque4', 'Dome and minarets']],
   },
   {
     file: 'farmhouses.html', nav: 'Farmhouses', title: 'Farmhouses',
@@ -74,6 +87,8 @@ const categories = [
 ];
 
 const alt = {
+  mosque0: 'White mosque with a central dome and two minarets', mosque1: 'Small mosque with green domes among palm trees', mosque2: 'Row of arches and columns beside a garden',
+  mosque3: 'Prayer hall with a patterned carpet and large chandelier', mosque4: 'Mosque with a green dome and white minarets',
   block0: 'White apartment block with recessed balconies', block1: 'Brick mid-rise apartments with balconies', work0: 'Meeting room with a long table and glass walls',
   work1: 'Open-plan office with rows of desks', work2: 'Private office with wood panelling', kitchen0: 'Kitchen with an island and lit cabinets', kitchen1: 'Dark kitchen with a dining table',
   bath0: 'Bathroom with a lit mirror and stone wall', villa0: 'Two-storey house lit up at dusk', villa1: 'Modern house among palm trees', villa2: 'White two-storey house with a lawn',
@@ -147,11 +162,19 @@ ${body}
 const cta = `<section class="cta"><div class="wrap"><h2>Have a site or a space in mind?</h2><p>Tell us where it is, how big it is and what you want built.</p><a class="btn" href="contact.html">Contact us</a></div></section>`;
 const tiles = list => `<div class="tiles">${list.map(c => `<a class="tile" href="${c.file}">${pic(c.img, '(max-width:700px) 100vw, 50vw')}<span><strong>${c.title}</strong>${c.short}</span></a>`).join('')}</div>`;
 const floors = Array.from({ length: 10 }, (_, i) => `<g style="--i:${i}"><rect x="20" y="${380 - i * 38}" width="200" height="34"/>${[0, 1, 2, 3, 4].map(n => `<rect class="win" x="${32 + n * 37}" y="${388 - i * 38}" width="26" height="18"/>`).join('')}<text x="236" y="${402 - i * 38}">${i + 1}</text></g>`).join('');
+const care = `<section class="care"><div class="wrap"><div class="intro"><h2>How we make sure you’re happy with the work</h2><p>A building is a big decision. This is how we look after you from the first visit to handover.</p></div><dl>${[
+  ['We listen first', 'We start with how you will use the building, your budget and your dates. The plan follows from that.'],
+  ['You approve the plan', 'You see the scope, the materials and the estimate before work begins.'],
+  ['You stay informed', 'We share progress and site photos as the work moves from one stage to the next.'],
+  ['No surprise changes', 'If something needs to change, we explain why and what it costs, and wait for your approval.'],
+  ['We check every stage', 'The structure, the services and the finishes are each checked before the next stage starts.'],
+  ['We finish the list', 'At handover we walk through the building together, write down anything that isn’t right and put it right.'],
+].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>`;
 const steps = `<ol><li><strong>Site visit</strong>We look at the land or the space and talk through what you want.</li><li><strong>Plan and estimate</strong>You get a scope of work and an estimate to review before anything starts.</li><li><strong>Construction</strong>Structure first, then services, then finishes.</li><li><strong>Handover</strong>We walk through the finished work with you and note anything left to fix.</li></ol>`;
 const quotes = testimonials.length ? `<section class="wrap block"><h2>What our clients say</h2><div class="quotes">${testimonials.map(t => `<figure><blockquote>${t.quote}</blockquote><figcaption><strong>${t.name}</strong>${t.project}</figcaption></figure>`).join('')}</div></section>` : '';
 
 page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Construction, commercial interiors and renovation in Hyderabad. 35+ years in business and 100+ projects, including hostels and buildings up to 10 floors.', `
-<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, floor by floor.</h1><p>Hostels, multi-storey buildings, offices, farmhouses and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div></section>
+<section class="hero">${pic('site0', '100vw', true)}<div class="wrap"><h1>We build Hyderabad, floor by floor.</h1><p>Hostels, multi-storey buildings, mosques, offices, farmhouses and interiors. More than 35 years in the business.</p><div class="acts"><a class="btn" href="contact.html#planner">Plan your project</a><a class="btn ghost" href="projects.html">See what we build</a></div></div></section>
 <section class="wrap block"><div class="intro"><h2>From open land to finished rooms</h2><p>Landmark Constructions works across the whole job: preparing the land, raising the structure and finishing the interiors.</p></div>${tiles(categories)}</section>
 <section class="record"><div class="wrap">
 <svg class="tower" viewBox="0 0 270 430" role="img" aria-label="Drawing of a ten-floor building">${floors}<path d="M0 418h270" stroke="currentColor" stroke-width="3"/></svg>
@@ -159,17 +182,17 @@ page('index.html', 'Landmark Constructions | Builders in Hyderabad', 'Constructi
 </div></section>
 <section class="wrap block split"><div><h2>Where we work</h2><p>Our office is in Banjara Hills. Much of our hostel work is in HITEC City and Gachibowli, close to the offices and campuses that need it.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('hyd2', '(max-width:800px) 100vw, 50vw')}</section>
 <section class="wrap block scope flush"><div><h2>Simple from the first call</h2><p class="note">You always know which stage your project is at and what comes next.</p><a class="btn" href="contact.html#planner">Plan your project</a></div>${steps}</section>
-${quotes}${cta}`);
+${care}${quotes}${cta}`);
 
 page('projects.html', 'Projects | Landmark Constructions', 'The kinds of projects Landmark Constructions builds in Hyderabad: hostels, multi-storey buildings, farmhouses, offices, interiors and plotting.', `
-<section class="wrap head"><h1>What we build</h1><p>We have completed more than 100 projects around Hyderabad. They fall into four kinds of work.</p></section>
+<section class="wrap head"><h1>What we build</h1><p>We have completed more than 100 projects around Hyderabad. They fall into five kinds of work.</p></section>
 <section class="wrap block flush">${tiles(categories)}</section>${cta}`);
 
 for (const c of categories) page(c.file, `${c.title} | Landmark Constructions`, c.lead.split('. ')[0].replace(/\.$/, '') + '. Landmark Constructions, Hyderabad.', `
 <section class="wrap head"><h1>${c.title}</h1><p>${c.lead}</p></section>
 <div class="banner">${pic(c.img, '100vw', true)}</div>
 <section class="wrap block scope"><h2>${c.scopeTitle}</h2><dl>${c.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
-<section class="wrap block flush"><h2>The kind of work we do</h2><p class="note">Representative photos, not specific completed projects.</p><div class="gallery">${c.gallery.map(([i, t]) => `<figure>${pic(i, '(max-width:700px) 100vw, 50vw')}<figcaption>${t}</figcaption></figure>`).join('')}</div></section>
+<section class="wrap block flush"><h2>The kind of work we do</h2><p class="note">${c.note || 'Representative photos, not specific completed projects.'}</p><div class="gallery">${c.gallery.map(([i, t]) => `<figure>${pic(i, '(max-width:700px) 100vw, 50vw')}<figcaption>${t}</figcaption></figure>`).join('')}</div></section>
 <section class="wrap block flush"><h2>Other work</h2><ul class="more">${categories.filter(o => o !== c).map(o => `<li><a href="${o.file}">${o.title}</a></li>`).join('')}</ul></section>${cta}`);
 
 page('about.html', 'About | Landmark Constructions', 'Landmark Constructions has been building in Hyderabad for more than 35 years, from its office in Banjara Hills.', `
@@ -177,13 +200,13 @@ page('about.html', 'About | Landmark Constructions', 'Landmark Constructions has
 <div class="banner">${pic('workers3', '100vw', true)}</div>
 <section class="wrap block scope"><h2>Who leads the company</h2><div class="leader"><p class="who">${site.ceo}</p><p>Founder and CEO</p><p>${site.ceo} started the business more than 35 years ago. Under the same leadership it has completed over 100 projects in Hyderabad and grown into <a href="ventures.html">two staffing companies</a>.</p><p><a href="journey.html">Read the full journey</a></p></div></section>
 <section class="wrap block scope flush"><h2>How a project runs</h2>${steps}</section>
-<section class="wrap block split flush"><div><h2>One company for the whole job</h2><p>Land development, structure and interiors usually mean three contractors. We do all three, so there is one team to call.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('site2', '(max-width:800px) 100vw, 50vw')}</section>${cta}`);
+<section class="wrap block split flush"><div><h2>One company for the whole job</h2><p>Land development, structure and interiors usually mean three contractors. We do all three, so there is one team to call.</p><ul class="areas">${areas.map(a => `<li>${a}</li>`).join('')}</ul></div>${pic('site2', '(max-width:800px) 100vw, 50vw')}</section>${care}${cta}`);
 
 const journey = [
   ['1989', 'A degree in civil engineering', `${site.ceo} graduates as a civil engineer.`, 'plans0'],
   ['The first sites', 'Learning on multi-storey projects', 'The first work is assisting on multi-storey buildings: seeing how a structure is planned, poured and finished, one floor at a time.', 'workers4'],
   ['1990', 'Starting the business', `${site.ceo} starts a construction business in Hyderabad. It is the beginning of Landmark Constructions.`, 'site0'],
-  ['Across the city', 'Building mosques', 'The company builds many mosques in and around Hyderabad. They bring wide prayer halls, domes and minarets, and a whole community that will use the finished building.', ''],
+  ['Across the city', 'Building mosques', 'The company builds many mosques in and around Hyderabad. They bring wide prayer halls, domes and minarets, and a whole community that will use the finished building. <a href="mosques.html">See our mosque work</a>.', 'mosque2'],
   ['Going west', 'Hostels and taller buildings', 'As offices fill HITEC City and Gachibowli, people need somewhere to live nearby. Hostels become a large part of the work, alongside buildings of up to 10 floors.', 'block0'],
   ['Beyond the structure', 'Farmhouses, interiors and plotting', 'Clients want one team from the land to the last room, so the company takes on plotting, farmhouses, offices and interior renovation too.', 'work0'],
   ['New ventures', 'From building sites to building teams', 'Every building depends on finding the right people. The business carries that into staffing, with <a href="https://landmarkitstaffing.com/">LandmarkIT</a> and <a href="https://lemoraglobal.com/">Lemora Global</a>.', 'work1'],

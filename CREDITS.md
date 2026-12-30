@@ -44,3 +44,8 @@ Stock photos from Unsplash (https://unsplash.com/license). They illustrate types
 - plots1: Iain, https://unsplash.com/photos/aerial-view-of-a-new-housing-development-construction-site-nsevmnDU7FM
 - plots2: Zoshua Colah, https://unsplash.com/photos/aerial-view-of-a-town-with-a-long-road-LZXxTJcjv3A
 - plans0: Nwar Igbariah, https://unsplash.com/photos/person-holding-black-magnifying-glass-AteFNIFVGdo
+- mosque0: Yoga Sukma 🇮🇩, https://unsplash.com/photos/a-large-white-building-with-two-towers-and-a-dome-h4xWsKltqJM
+- mosque1: Brian Scott, https://unsplash.com/photos/green-and-white-dome-building-surrounded-by-palm-trees-gT1paA46m0w
+- mosque2: Abdul Ridwan, https://unsplash.com/photos/arched-walkway-with-sunlight-and-shadows-UWFa5gfhO-Q
+- mosque3: Astrel Fisher, https://unsplash.com/photos/mosque-prayer-hall-with-crystal-chandelier-X7DSthWsHUU
+- mosque4: Shairyar Khan, https://unsplash.com/photos/a-large-white-building-with-a-green-dome-AWTJMjFjSok
